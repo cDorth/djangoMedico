@@ -9,10 +9,25 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">Sistema Médico</a>
-            <div>
-                <a href="{% url 'especialidade_list' %}" class="btn btn-outline-light">Especialidades</a>
-                <a href="{% url 'medico_list' %}" class="btn btn-outline-light">Médicos</a>
+            <a class="navbar-brand" href="{% url 'medico_list' %}">Sistema Médico</a>
+
+            <div class="d-flex align-items-center">
+                <a href="{% url 'especialidade_list' %}" class="btn btn-outline-light me-2">Especialidades</a>
+                <a href="{% url 'medico_list' %}" class="btn btn-outline-light me-3">Médicos</a>
+
+                {% if user.is_authenticated %}
+                    <span class="navbar-text text-light me-3">
+                        👋 Olá, {{ user.get_username }}
+                    </span>
+
+                    <!-- 🔒 Logout seguro via POST -->
+                    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">Sair</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-success btn-sm">Entrar</a>
+                {% endif %}
             </div>
         </div>
     </nav>

@@ -1,0 +1,29 @@
+{% extends "medico/base.html" %}
+
+{% block content %}
+  <div style="max-width: 400px; margin: 0 auto; padding: 20px;">
+    <h2 style="text-align:center;">Login</h2>
+
+    {% if form.errors %}
+      <p style="color:red; text-align:center;">Usuário ou senha inválidos. Tente novamente.</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      <div style="margin-bottom: 10px;">
+        <label for="id_username">Usuário:</label><br>
+        {{ form.username }}
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label for="id_password">Senha:</label><br>
+        {{ form.password }}
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" style="width: 100%;">Entrar</button>
+    </form>
+
+    <p style="text-align:center; margin-top: 10px;">
+      <a href="{% url 'password_reset' %}">Esqueceu sua senha?</a>
+    </p>
+  </div>
+{% endblock %}

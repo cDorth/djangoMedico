@@ -1,0 +1,9 @@
+{% extends "medico/base.html" %}
+
+{% block content %}
+  <div style="max-width: 400px; margin: 0 auto; text-align: center; padding: 20px;">
+    <h2>Você saiu do sistema</h2>
+    <p>Logout realizado com sucesso.</p>
+    <a href="{% url 'login' %}">Fazer login novamente</a>
+  </div>
+{% endblock %}
